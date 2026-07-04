@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "scenario": "Invalid Email Format - No Domain",
+    "email": "invalidemailformat",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 2,
+    "scenario": "Invalid Email Format - Missing Domain Suffix",
+    "email": "invalidemail@",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 3,
+    "scenario": "Unregistered Email Redirects to Signup",
+    "email": "nonexistent_ddt_user@tichi.com",
+    "password": "",
+    "expectedRoute": "/sign-up"
+  },
+  {
+    "id": 4,
+    "scenario": "Invalid Email Format - Missing TLD (BUG-003)",
+    "email": "user@domain",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 5,
+    "scenario": "Empty Email Field Input (BUG-001)",
+    "email": "",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 6,
+    "scenario": "Boundary - Extremely Long Email (BUG-008)",
+    "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@tichi.com",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 7,
+    "scenario": "Security Input - SQL Injection Payload",
+    "email": "' OR '1'='1",
+    "password": "",
+    "expectedRoute": "/login"
+  },
+  {
+    "id": 8,
+    "scenario": "Duplicate Account Check - Already Registered User",
+    "email": "testuser_stage@tichi.com",
+    "password": "StagingPassword123!",
+    "expectedRoute": "/login"
+  }
+]
